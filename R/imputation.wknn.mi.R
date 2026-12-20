@@ -1142,7 +1142,7 @@ impute.wknn  <- function(dataset.to.impute,
 
   dataset.imputed <- foreach::foreach(jj = 1:n.subjects, .combine=rbind) %switchpar% {
     subID <- subjects[[jj]]
-    cat("Currently imputing subject: '", subID, "'\n", sep="")
+    message("Currently imputing subject: '", subID, "'")
     # Subject to impute
 
     subject.to.impute <- dataset.to.impute[which(dataset.to.impute[, sub.id.feature] == subID), ]
